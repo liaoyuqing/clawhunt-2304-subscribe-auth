@@ -1,0 +1,21 @@
+$ npm test
+exit_code=0
+
+> clawhunt-2304-subscribe-auth@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 E:/AI接单/Clawhunt/delivery/work/2304/repo
+
+ ✓ tests/max-three.spec.ts (5 tests) 8ms
+ ✓ tests/report-body.spec.ts (4 tests) 6ms
+ ✓ tests/settings-list.spec.ts (6 tests) 10ms
+ ✓ tests/trigger-combo.spec.ts (4 tests) 9ms
+ ✓ tests/always-rejected.spec.ts (5 tests) 7ms
+ ✓ tests/main-switch.spec.ts (5 tests) 7ms
+
+ Test Files  6 passed (6)
+      Tests  29 passed (29)
+   Start at  23:30:44
+   Duration  977ms (import 42%, transform 23%, tests 19%, worker 15%, environment 1%)
+

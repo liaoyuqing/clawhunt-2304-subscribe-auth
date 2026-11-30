@@ -1,0 +1,78 @@
+<view class="page">
+  <view class="demo-banner" wx:if="{{demoAuth}}">
+    演示模式：授权面板为演示适配器（模拟器取证用，非微信官方弹窗）
+  </view>
+  <t-notice-bar
+    wx:if="{{guideVisible}}"
+    id="always-rejected-bar"
+    theme="warning"
+    visible="{{true}}"
+    content="{{guideText}}"
+    operation="{{guideActionText}}"
+    bind:click="onOpenSetting"
+  />
+
+  <view class="poster">
+    <view class="poster__tag">周末活动</view>
+    <view class="poster__title">{{eventTitle}}</view>
+    <view class="poster__meta">12 月 6 日 19:30 · 城市绿道 3 号入口</view>
+    <view class="poster__meta">限额 40 人 · 免费</view>
+  </view>
+
+  <view class="card">
+    <view class="card__title">报名信息</view>
+    <view class="line">
+      <text class="line__label">报名人</text>
+      <text class="line__value">微信用户</text>
+    </view>
+    <view class="line">
+      <text class="line__label">报名方式</text>
+      <text class="line__value">微信一键报名</text>
+    </view>
+    <view class="line line--switch">
+      <view>
+        <view class="line__label">闭门会模式</view>
+        <view class="line__tip">开启后先审核，通过再通知</view>
+      </view>
+      <t-switch value="{{closedDoor}}" bind:change="onClosedDoorChange" />
+    </view>
+  </view>
+
+  <view class="subscribe-box">
+    <view class="subscribe-box__title">本次将申请</view>
+    <view class="subscribe-box__templates">{{closedDoor ? '审核结果' : '报名结果'}} + 候补结果</view>
+    <view class="subscribe-box__hint">一次性订阅：每授权一次可接收一条通知</view>
+  </view>
+
+  <view class="actions">
+    <t-button id="signup-submit" theme="primary" block loading="{{submitting}}" bind:tap="onSubmit">提交报名</t-button>
+    <view class="actions__link" bind:tap="onOpenSettingsPage">管理通知设置</view>
+  </view>
+
+  <view class="status" wx:if="{{ticketId}}">
+    <view class="status__title">报名已提交</view>
+    <view class="status__row">报名编号：{{ticketId}}</view>
+    <view class="status__row">订阅模板：{{requestedText}}</view>
+    <view class="status__row">授权结果：{{subscribeStatus}}</view>
+    <view class="status__row status__row--err" wx:if="{{subscribeError}}">接口返回：{{subscribeError}}</view>
+    <view class="status__hint">报名结果与候补结果会在有结论时各推送一条通知。</view>
+  </view>
+  <view class="status status--muted" wx:elif="{{requestedText}}">
+    <view class="status__row">订阅模板：{{requestedText}}</view>
+    <view class="status__row">授权结果：{{subscribeStatus}}</view>
+    <view class="status__row status__row--err" wx:if="{{subscribeError}}">接口返回：{{subscribeError}}</view>
+  </view>
+
+  <view class="demo-mask" wx:if="{{demoAuthVisible}}">
+    <view class="demo-dialog">
+      <view class="demo-dialog__label">模拟器演示面板（非微信官方弹窗）</view>
+      <view class="demo-dialog__title">订阅消息</view>
+      <view class="demo-dialog__body">你将接收以下通知：{{demoAuthTitles}}</view>
+      <view class="demo-dialog__hint">{{demoAuthNote}}</view>
+      <view class="demo-dialog__actions">
+        <view class="demo-dialog__btn" id="demo-auth-reject" bind:tap="onDemoAuthReject">拒绝</view>
+        <view class="demo-dialog__btn demo-dialog__btn--primary" id="demo-auth-accept" bind:tap="onDemoAuthAccept">允许</view>
+      </view>
+    </view>
+  </view>
+</view>

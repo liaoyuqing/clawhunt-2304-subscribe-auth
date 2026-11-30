@@ -1,0 +1,6 @@
+$ npm run typecheck
+exit_code=0
+
+> clawhunt-2304-subscribe-auth@1.0.0 typecheck
+> tsc --noEmit
+

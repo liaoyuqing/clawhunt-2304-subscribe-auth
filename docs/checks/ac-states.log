@@ -1,0 +1,35 @@
+AC编号｜状态项｜期望值｜实测值｜证据文件
+AC1｜signup_submit 普通报名模板组合｜请求 signup_result + waitlist_result｜请求 TMPL_SIGNUP_RESULT + TMPL_WAITLIST_RESULT，2 个模板｜docs/checks/test.log
+AC1｜signup_submit 闭门会模板组合｜请求 review_result + waitlist_result｜请求 TMPL_REVIEW_RESULT + TMPL_WAITLIST_RESULT，2 个模板｜docs/checks/test.log
+AC1｜ticket_reminder 模板组合｜请求 event_reminder + survey_invite｜请求 TMPL_EVENT_REMINDER + TMPL_SURVEY_INVITE，2 个模板｜docs/checks/test.log
+AC1｜handoff_submit 模板组合｜请求 handoff_reply｜请求 TMPL_HANDOFF_REPLY，1 个模板｜docs/checks/test.log
+AC1｜butler_chat 模板组合｜请求 butler_reply｜请求 TMPL_BUTLER_REPLY，1 个模板｜docs/checks/test.log
+AC1｜post_publish 模板组合｜请求 post_review｜请求 TMPL_POST_REVIEW，1 个模板｜docs/checks/test.log
+AC1｜deactivation_submit 模板组合｜请求 deactivation_progress｜请求 TMPL_DEACTIVATION_PROGRESS，1 个模板｜docs/checks/test.log
+AC1｜单次请求模板数上限｜不超过 3 个｜6 个触发点组合长度分别为 2/2/2/1/1/1，最大值 2，未超过 3｜docs/checks/test.log
+AC1｜配置越界保护｜模板数超过 3 时抛错而非静默截断｜assertTriggerRules 对 4 模板组合抛出「一次请求超过 3 个模板」｜docs/checks/test.log
+AC1｜订阅调用早于报名请求｜requestSubscribeMessage 在报名请求之前被同步调用｜调用序号断言顺序为 subscribe → submit｜docs/checks/test.log
+AC2｜全部模板被永久拒绝时弹窗调用次数｜0 次｜0 次，requestSubscribeMessage 未被调用｜docs/checks/test.log
+AC2｜部分模板被永久拒绝时弹窗调用次数｜1 次且只含未被拒模板｜1 次，tmplIds 仅含 TMPL_WAITLIST_RESULT｜docs/checks/test.log
+AC2｜被拒模板不产生上报｜不产生 grants 上报｜未触发任何 report 调用｜docs/checks/test.log
+AC2｜引导条文案｜你已关闭此类通知，可在设置中开启｜模拟器页面显示「你已关闭此类通知，可在设置中开启去设置」，操作按钮为「去设置」｜shots/notice-bar.png
+AC2｜引导条入口可跳转订阅设置｜点击「去设置」调用 wx.openSetting｜设置页底部「打开订阅设置」按钮调用 wx.openSetting({withSubscriptions:true})｜shots/notice-bar.png
+AC2｜被拒模板在设置页标记｜被拒项显示已关闭标记｜报名结果与候补结果两行显示「已关闭」标记｜shots/notice-bar.png
+AC3｜上报请求体结构｜{trigger, results, ts} 且 results 逐模板取回调值｜上报体为 {trigger:"signup_submit", results:{TMPL_SIGNUP_RESULT:"accept",TMPL_WAITLIST_RESULT:"reject"}, ts:1700000000000}｜docs/checks/test.log
+AC3｜回调未返回的模板不写入 results｜results 不含未应答模板｜results 仅含应答的 TMPL_EVENT_REMINDER｜docs/checks/test.log
+AC3｜取消授权仍上报｜results 为空对象｜上报体为 {trigger:"handoff_submit", results:{}, ts:456}｜docs/checks/test.log
+AC3｜上报位置｜POST /api/mini/subscriptions/grants｜services/subscriptions.ts 的 reportGrants 对应该接口，当前为接口桩｜docs/checks/test.log
+AC4｜设置页通知类别数量｜9 类｜9 行：报名结果、审核结果、候补结果、活动提醒、问卷邀请、人工回复、管家回复、动态审核结果、注销进度｜shots/settings.png
+AC4｜各类剩余次数可读｜每行显示剩余可接收次数｜剩余 2 次/剩余 1 次/已用完 分别出现在对应行｜shots/settings.png
+AC4｜每项再订阅入口｜每行一个再订阅按钮｜9 行均有按钮，剩余大于 0 显示「再订阅一次」，为 0 显示「重新授权」｜shots/settings.png
+AC4｜一次性订阅说明文案｜一次性订阅：每授权一次可接收一条通知｜页面顶部提示条显示该文案｜shots/settings.png
+AC4｜订阅主开关读取方式｜wx.getSetting 传 withSubscriptions true｜getSetting 入参断言等于 {withSubscriptions:true}｜docs/checks/test.log
+AC4｜主开关状态展示｜显示已开启或已关闭｜模拟器显示「订阅消息总开关 已开启」｜shots/settings.png
+AC4｜主开关关闭态解析｜mainSwitch false 解析为已关闭且提示开启后才能收到通知｜parseMasterSwitch 对 mainSwitch:false 返回 false，提示文案为「订阅消息总开关已关闭，开启后才能收到通知」｜docs/checks/test.log
+AC4｜底部打开订阅设置按钮｜调用 wx.openSetting｜设置页底部按钮调用 wx.openSetting({withSubscriptions:true})｜shots/settings.png
+AC5｜提交报名后触发订阅授权流程｜点击提交后进入授权面板｜点击「提交报名」后弹出订阅面板，标题「订阅消息」，正文「你将接收以下通知：报名结果、候补结果」｜record/simulator-subscribe-flow.mp4
+AC5｜录屏设备与时长｜如实标注设备与时长｜模拟器录屏，非真机；34 秒，510 帧，496x742，H.264｜record/simulator-subscribe-flow.mp4
+AC5｜弹窗来源标注｜必须明确标注非微信官方弹窗｜面板顶部标签「模拟器演示面板（非微信官方弹窗）」，页面顶部「演示模式：授权面板为演示适配器（模拟器取证用，非微信官方弹窗）」｜shots/subscribe-dialog-demo.png
+AC5｜授权结果回流到上报体｜授权后回调结果与上报一致｜点击「允许」后页面显示「授权结果：已允许本次订阅」，上报 results 为 accept｜shots/signup-result.png
+AC5｜真实 wx.requestSubscribeMessage 在测试号的返回｜如实记录实际报错｜控制台原文 requestSubscribeMessage:fail No template data return, verify the template id exist（测试号未配置订阅消息模板）｜docs/checks/console-real-api.log
+AC5｜真机能力｜不得虚构｜本机无 adb / scrcpy / 未连接安卓设备，无法产出真机录屏，AC5 真机要求未满足｜docs/checks/ac-states.log

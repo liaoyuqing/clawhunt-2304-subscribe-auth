@@ -1,0 +1,28 @@
+.hero { padding: 8rpx 4rpx 20rpx; }
+.hero__row { display: flex; align-items: baseline; justify-content: space-between; }
+.hero__title { font-size: 42rpx; font-weight: 700; color: #1f2329; }
+.hero__count { font-size: 24rpx; color: #0052d9; background: #e8f3ff; border-radius: 20rpx; padding: 4rpx 14rpx; }
+.hero__sub { margin-top: 6rpx; font-size: 24rpx; color: #8b8f96; }
+.hero__hint { margin-top: 10rpx; font-size: 24rpx; color: #b25e00; background: #fff1e8; padding: 10rpx 16rpx; border-radius: 10rpx; }
+.master { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 16rpx; padding: 18rpx 20rpx; margin: 16rpx 0 14rpx; }
+.master__main { flex: 1; min-width: 0; }
+.master__title { font-size: 28rpx; font-weight: 600; }
+.master__sub { font-size: 22rpx; color: #8b8f96; margin-top: 4rpx; }
+.master__state { font-size: 24rpx; padding: 4rpx 14rpx; border-radius: 16rpx; flex-shrink: 0; }
+.master__state--on { color: #059669; background: #e8f8f1; }
+.master__state--off { color: #d54941; background: #fff0ed; }
+.list { background: #fff; border-radius: 16rpx; overflow: hidden; }
+.row { display: flex; align-items: center; padding: 12rpx 18rpx; min-height: 78rpx; border-bottom: 1rpx solid #f0f1f3; }
+.row:last-child { border-bottom: none; }
+.row__main { flex: 1; min-width: 0; padding-right: 12rpx; }
+.row__name { font-size: 26rpx; color: #1f2329; font-weight: 500; display: flex; align-items: center; gap: 8rpx; }
+.row__flag { font-size: 18rpx; color: #d54941; background: #fff0ed; border-radius: 8rpx; padding: 2rpx 8rpx; font-weight: 400; }
+.row__purpose { font-size: 21rpx; color: #8b8f96; margin-top: 2rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row__side { width: 268rpx; display: flex; align-items: center; justify-content: flex-end; gap: 8rpx; flex-shrink: 0; }
+.row__remaining { font-size: 21rpx; color: #0052d9; width: 108rpx; text-align: right; white-space: nowrap; }
+.row__remaining--empty { color: #c5c8cc; }
+.feedback { font-size: 23rpx; color: #0052d9; text-align: center; margin: 14rpx 0 0; }
+.error { font-size: 23rpx; color: #d54941; text-align: center; margin: 14rpx 0 0; }
+.bottom { margin-top: 18rpx; }
+.bottom__hint { margin-top: 10rpx; text-align: center; font-size: 21rpx; color: #8b8f96; line-height: 1.5; }
+

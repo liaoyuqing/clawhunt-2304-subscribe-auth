@@ -1,0 +1,60 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero__row">
+      <view class="hero__title">通知设置</view>
+      <view class="hero__count">9 类通知</view>
+    </view>
+    <view class="hero__sub">按需开启，随时可以再次授权</view>
+    <view class="hero__hint">{{oneTimeHint}}</view>
+  </view>
+
+  <t-notice-bar
+    wx:if="{{guideVisible}}"
+    id="always-rejected-bar"
+    theme="warning"
+    visible="{{true}}"
+    content="{{guideText}}"
+    operation="{{guideActionText}}"
+    bind:click="onGuideAction"
+  />
+
+  <view class="master" id="master-switch">
+    <view class="master__main">
+      <view class="master__title">订阅消息总开关</view>
+      <view class="master__sub">{{masterEnabled ? '微信订阅设置中已开启' : masterOffHint}}</view>
+    </view>
+    <view class="master__state {{masterEnabled ? 'master__state--on' : 'master__state--off'}}">{{masterText}}</view>
+  </view>
+
+  <view class="list">
+    <view class="row" wx:for="{{rows}}" wx:key="key" id="notify-{{item.key}}">
+      <view class="row__main">
+        <view class="row__name">
+          <text>{{item.name}}</text>
+          <text class="row__flag" wx:if="{{item.alwaysRejected}}">已关闭</text>
+        </view>
+        <view class="row__purpose">{{item.purpose}}</view>
+      </view>
+      <view class="row__side">
+        <view class="row__remaining {{item.remaining === 0 ? 'row__remaining--empty' : ''}}">{{item.remainingText}}</view>
+        <t-button
+          size="small"
+          variant="outline"
+          theme="primary"
+          data-key="{{item.key}}"
+          loading="{{resubscribingKey === item.key}}"
+          bind:tap="onResubscribe"
+        >{{item.buttonText}}</t-button>
+      </view>
+    </view>
+  </view>
+
+  <view class="feedback" wx:if="{{lastReportText}}" id="report-feedback">{{lastReportText}}</view>
+  <view class="error" wx:if="{{error}}">{{error}}</view>
+
+  <view class="bottom">
+    <t-button theme="primary" block bind:tap="onOpenSetting">打开订阅设置</t-button>
+    <view class="bottom__hint">关闭总开关后，所有订阅通知都会暂停；可随时重新开启。</view>
+  </view>
+</view>
+

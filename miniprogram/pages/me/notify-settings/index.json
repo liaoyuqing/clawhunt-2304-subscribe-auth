@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "通知设置",
+  "usingComponents": {
+    "t-notice-bar": "tdesign-miniprogram/notice-bar/notice-bar",
+    "t-button": "tdesign-miniprogram/button/button"
+  }
+}

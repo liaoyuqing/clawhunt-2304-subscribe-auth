@@ -1,0 +1,16 @@
+# 模拟器控制台实测记录（微信开发者工具 · runtime get_simulator_console）
+# 取证方式：wechatide -c runtime get_simulator_console --project <工程目录> --command "grep -n ."
+# 环境：微信开发者工具 1.11.x 模拟器，基础库 3.17.5，测试号 wxe31bc806057b0c24
+
+## 场景一：默认路径调用真实 wx.requestSubscribeMessage（模板 id 为本地代号 TMPL_*）
+操作：打开 pages/signup/index，点击「提交报名」
+页面显示（见 shots/real-api-template-missing.jpg）：
+  授权结果：已取消授权弹窗
+  接口返回：requestSubscribeMessage:fail No template data return, verify the template id exist
+
+## 场景二：模拟器 console 缓冲区输出
+  1:["[info]","[system]","WeChatLib: 3.17.5 (2026.10.26 13:43:01)"]
+
+## 结论
+模拟器所用测试号未配置任何订阅消息模板，真实 wx.requestSubscribeMessage 无法返回模板数据，
+因此本单 AC5 的真机录屏无法在本机完成；仓库内录屏为模拟器录屏且弹窗为标注过的演示适配器。

@@ -1,0 +1,8 @@
+$ npm run build:npm
+exit_code=0
+
+> clawhunt-2304-subscribe-auth@1.0.0 build:npm
+> node scripts/build-npm.mjs
+
+[build-npm] tdesign-miniprogram@1.18.0 -> miniprogram/miniprogram_npm/tdesign-miniprogram
+[build-npm] files 1191, bytes 1533408

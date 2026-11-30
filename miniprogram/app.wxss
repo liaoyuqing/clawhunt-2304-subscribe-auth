@@ -1,0 +1,11 @@
+page {
+  background: #f5f6f7;
+  color: #1f2329;
+  font-size: 28rpx;
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.page {
+  padding: 20rpx 24rpx 40rpx;
+  box-sizing: border-box;
+}

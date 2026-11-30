@@ -1,0 +1,23 @@
+{
+  "name": "clawhunt-2304-subscribe-auth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WeChat native mini program (TypeScript + TDesign): subscription-message trigger component and notification settings page, all server calls mocked.",
+  "license": "MIT",
+  "scripts": {
+    "build:npm": "node scripts/build-npm.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:verbose": "vitest run --reporter=verbose",
+    "verify": "npm run build:npm && npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "1.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "miniprogram-api-typings": "5.3.1",
+    "typescript": "5.7.2",
+    "vitest": "5.1.2"
+  }
+}
