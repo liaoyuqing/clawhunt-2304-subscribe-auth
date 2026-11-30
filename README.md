@@ -20,7 +20,7 @@ npm test            # vitest run
 npm run verify      # build:npm + typecheck + test 一条龙
 ```
 
-真实测试输出见 `docs/checks/typecheck.log` 与 `docs/checks/test.log`。
+真实测试输出见 `docs/checks/typecheck.log` 与 `docs/checks/test.log`（均为 UTF-8 无 BOM）。逐条验收状态见 `docs/checks/ac-states.log`，仓库匿名可访问性实测见 `docs/checks/repo-access-evidence.json`。
 
 ## 2. 目录结构
 
@@ -135,4 +135,3 @@ npm test
 - 打开 `pages/me/notify-settings/index?demo=alwaysRejected` 查看引导条状态；
 - 打开 `pages/signup/index` 点击「提交报名」触发订阅授权流程；
 - 打开 `pages/signup/index?demoAuth=1` 使用演示适配器查看完整授权交互（面板已标注为演示）。
-

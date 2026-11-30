@@ -1,0 +1,39 @@
+{
+  "checked_at_utc": "2026-11-30T15:37:24.699Z",
+  "repo_url": "https://github.com/liaoyuqing/clawhunt-2304-subscribe-auth",
+  "branch": "main",
+  "anonymous_checks": [
+    {
+      "check": "git ls-remote --heads (anonymous)",
+      "command": "git ls-remote --heads https://github.com/liaoyuqing/clawhunt-2304-subscribe-auth.git",
+      "exit_code": 0,
+      "expect": "refs/heads/main present",
+      "actual": "refs/heads/main present, head=96300604ed",
+      "passed": true
+    },
+    {
+      "check": "raw README.md (anonymous)",
+      "command": "GET https://raw.githubusercontent.com/liaoyuqing/clawhunt-2304-subscribe-auth/main/README.md",
+      "exit_code": 200,
+      "expect": "HTTP 200, body is the project README",
+      "actual": "HTTP 200, 9281 bytes, starts with \"# 订阅消息授权组件与通知设置页（微信原生小程序 · TypeScript · TDesign）\"",
+      "passed": true
+    },
+    {
+      "check": "raw docs/checks/ac-states.log (anonymous)",
+      "command": "GET https://raw.githubusercontent.com/liaoyuqing/clawhunt-2304-subscribe-auth/main/docs/checks/ac-states.log",
+      "exit_code": 200,
+      "expect": "HTTP 200, header row is AC编号｜状态项｜期望值｜实测值｜证据文件",
+      "actual": "HTTP 200, 5996 bytes, header=\"AC编号｜状态项｜期望值｜实测值｜证据文件\", lines=35",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "head_commit": "96300604ed",
+  "notes": [
+    "三项检查均以匿名方式执行：git ls-remote 使用无凭据的公开 URL，raw 读取使用无 Authorization 头的 HTTP 请求。",
+    "仓库可见性：api.github.com/repos/liaoyuqing/clawhunt-2304-subscribe-auth 返回 private=false，默认分支 main。",
+    "本文件与本次提交同时进入仓库；其内容记录的 head_commit 为推送本文件之前的远端 main 头提交（短 sha），推送后的最终头提交由 REVIEW.md 记录。",
+    "docs/checks 下的日志文件为 UTF-8 无 BOM（无 0x00 填充），可直接被匿名评审读取。"
+  ]
+}

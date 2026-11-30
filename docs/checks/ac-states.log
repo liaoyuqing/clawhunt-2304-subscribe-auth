@@ -33,3 +33,6 @@ AC5｜弹窗来源标注｜必须明确标注非微信官方弹窗｜面板顶�
 AC5｜授权结果回流到上报体｜授权后回调结果与上报一致｜点击「允许」后页面显示「授权结果：已允许本次订阅」，上报 results 为 accept｜shots/signup-result.png
 AC5｜真实 wx.requestSubscribeMessage 在测试号的返回｜如实记录实际报错｜控制台原文 requestSubscribeMessage:fail No template data return, verify the template id exist（测试号未配置订阅消息模板）｜docs/checks/console-real-api.log
 AC5｜真机能力｜不得虚构｜本机无 adb / scrcpy / 未连接安卓设备，无法产出真机录屏，AC5 真机要求未满足｜docs/checks/ac-states.log
+AC5｜证据性质结论｜如实标注设备与弹窗来源｜模拟器录屏，非真机，弹窗为演示适配器；真实 wx.requestSubscribeMessage 在测试号因未配置模板而失败，AC5 真机部分未满足｜record/simulator-subscribe-flow.mp4
+AC5｜取真机录屏的替代条件｜需要安卓真机与已配置订阅模板的账号｜本机无 adb / scrcpy 且测试号未配置订阅消息模板，真机录屏需另备设备与账号｜docs/checks/console-real-api.log
+AC5｜录屏文件属性｜可播放且时长足够说明流程｜mp4 H.264，496x742，34 秒，510 帧，199222 字节，覆盖报名页→点击提交→授权面板→允许→结果页｜record/simulator-subscribe-flow.mp4
