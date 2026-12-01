@@ -1,0 +1,12 @@
+前置条件              |期望                                                          |实测                                                                                                        |结论
+adb 可执行文件        |存在于 PATH 或常见 Android SDK 目录                           |未找到（已查 PATH 与 6 个常见安装目录）                                                                     |missing
+adb devices 设备数    |至少 1 台已授权安卓设备（state=device）                       |adb 不可用，无法枚举设备：0 台                                                                              |missing
+scrcpy 可执行文件     |存在于 PATH 或常见解压目录（可选工具，缺省时可用系统自带录屏）|未找到（已查 PATH 与 4 个常见目录）                                                                         |missing
+微信开发者工具        |安装目录与官方 CLI 均存在（用于导入工程与真机调试）           |存在：E:/微信web开发者工具；CLI：cli.bat, wechatide.cmd                                                     |ok
+项目 appid            |已配置订阅消息模板的正式 AppID（非测试号）                    |wxe31bc806057b0c24（测试号，未配置订阅消息模板）；来源 project.config.json                                  |missing
+订阅消息模板可用性证据|docs/checks/console-real-api.log 中不出现模板缺失报错         |console-real-api.log 记录 requestSubscribeMessage:fail No template data return, verify the template id exist|missing
+
+汇总：6 项前置条件，ok 1 项，missing 5 项
+缺失项：adb 可执行文件；adb devices 设备数；scrcpy 可执行文件；项目 appid；订阅消息模板可用性证据
+结论：AC5 真机录屏前置条件不满足，本机无法产出真机录屏（补录清单见 docs/ac5-real-device-recording-guide.md）
+[exit code: 1]

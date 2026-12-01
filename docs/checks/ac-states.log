@@ -27,12 +27,13 @@ AC4｜订阅主开关读取方式｜wx.getSetting 传 withSubscriptions true｜g
 AC4｜主开关状态展示｜显示已开启或已关闭｜模拟器显示「订阅消息总开关 已开启」｜shots/settings.png
 AC4｜主开关关闭态解析｜mainSwitch false 解析为已关闭且提示开启后才能收到通知｜parseMasterSwitch 对 mainSwitch:false 返回 false，提示文案为「订阅消息总开关已关闭，开启后才能收到通知」｜docs/checks/test.log
 AC4｜底部打开订阅设置按钮｜调用 wx.openSetting｜设置页底部按钮调用 wx.openSetting({withSubscriptions:true})｜shots/settings.png
-AC5｜提交报名后触发订阅授权流程｜点击提交后进入授权面板｜点击「提交报名」后弹出订阅面板，标题「订阅消息」，正文「你将接收以下通知：报名结果、候补结果」｜record/simulator-subscribe-flow.mp4
+AC5｜提交报名后触发订阅授权流程｜点击提交后进入订阅授权流程｜模拟器录屏中点击「提交报名」后弹出订阅面板（演示适配器），非微信官方弹窗；真机路径未录制｜record/simulator-subscribe-flow.mp4
+AC5｜真机录屏证据｜真机录制「提交报名 → 官方授权框弹出 → 允许/取消」全过程｜前置条件缺失 · 已如实标注：无安卓真机（adb 未安装、0 台设备），未产出真机录屏文件｜docs/checks/ac5-prereq.log
 AC5｜录屏设备与时长｜如实标注设备与时长｜模拟器录屏，非真机；34 秒，510 帧，496x742，H.264｜record/simulator-subscribe-flow.mp4
 AC5｜弹窗来源标注｜必须明确标注非微信官方弹窗｜面板顶部标签「模拟器演示面板（非微信官方弹窗）」，页面顶部「演示模式：授权面板为演示适配器（模拟器取证用，非微信官方弹窗）」｜shots/subscribe-dialog-demo.png
 AC5｜授权结果回流到上报体｜授权后回调结果与上报一致｜点击「允许」后页面显示「授权结果：已允许本次订阅」，上报 results 为 accept｜shots/signup-result.png
-AC5｜真实 wx.requestSubscribeMessage 在测试号的返回｜如实记录实际报错｜控制台原文 requestSubscribeMessage:fail No template data return, verify the template id exist（测试号未配置订阅消息模板）｜docs/checks/console-real-api.log
-AC5｜真机能力｜不得虚构｜本机无 adb / scrcpy / 未连接安卓设备，无法产出真机录屏，AC5 真机要求未满足｜docs/checks/ac-states.log
-AC5｜证据性质结论｜如实标注设备与弹窗来源｜模拟器录屏，非真机，弹窗为演示适配器；真实 wx.requestSubscribeMessage 在测试号因未配置模板而失败，AC5 真机部分未满足｜record/simulator-subscribe-flow.mp4
-AC5｜取真机录屏的替代条件｜需要安卓真机与已配置订阅模板的账号｜本机无 adb / scrcpy 且测试号未配置订阅消息模板，真机录屏需另备设备与账号｜docs/checks/console-real-api.log
+AC5｜真实 wx.requestSubscribeMessage 在测试号的返回｜如实记录实际报错｜前置条件缺失 · 已如实标注：控制台原文 requestSubscribeMessage:fail No template data return, verify the template id exist（测试号未配置订阅消息模板）｜docs/checks/console-real-api.log
+AC5｜真机能力｜不得虚构｜前置条件缺失 · 已如实标注：adb 未安装、scrcpy 未安装、0 台安卓设备连接，本机无法产出真机录屏｜docs/checks/ac5-prereq.log
+AC5｜补录路径｜缺前置条件时须给出可执行补录清单｜前置条件缺失 · 已如实标注：补录清单覆盖设备与账号前置、允许/取消各录一次、四段录屏内容、文件命名、README 三项与复验方式｜docs/ac5-real-device-recording-guide.md
+AC5｜证据性质结论｜如实标注设备与弹窗来源｜前置条件缺失 · 已如实标注：仓库内录屏为模拟器录屏（演示适配器），AC5 真机部分未达成，不以模拟器录屏冒充真机｜docs/checks/ac5-prereq.log
 AC5｜录屏文件属性｜可播放且时长足够说明流程｜mp4 H.264，496x742，34 秒，510 帧，199222 字节，覆盖报名页→点击提交→授权面板→允许→结果页｜record/simulator-subscribe-flow.mp4

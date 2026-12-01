@@ -135,3 +135,21 @@ npm test
 - 打开 `pages/me/notify-settings/index?demo=alwaysRejected` 查看引导条状态；
 - 打开 `pages/signup/index` 点击「提交报名」触发订阅授权流程；
 - 打开 `pages/signup/index?demoAuth=1` 使用演示适配器查看完整授权交互（面板已标注为演示）。
+
+## 11. AC5 前置条件与补录说明
+
+AC5 要求「真机录屏：提交报名后弹出订阅授权框」。本次交付**没有**真机录屏，**AC5 未达成**，卡在两个前置条件上（检测脚本 `tools/check-ac5-prereq.mjs`，原始输出 `docs/checks/ac5-prereq.log`，退出码 1）：
+
+| 缺失前置条件 | 本机实测 | 证据 |
+| --- | --- | --- |
+| 无安卓真机 | 未安装 adb（PATH 与常见 Android SDK 目录均无 `adb`），`adb devices` 无法枚举、0 台设备；未安装 scrcpy；无任何安卓设备连接 | `docs/checks/ac5-prereq.log` 中「adb 可执行文件」「adb devices 设备数」「scrcpy 可执行文件」三行结论均为 missing |
+| 测试号未配置订阅消息模板 | 开发者工具登录的是测试号 `wxe31bc806057b0c24`，该账号未配置任何订阅消息模板，真实 `wx.requestSubscribeMessage` 直接失败，控制台原文 `requestSubscribeMessage:fail No template data return, verify the template id exist` | `docs/checks/console-real-api.log`；`docs/checks/ac5-prereq.log` 中「项目 appid」「订阅消息模板可用性证据」两行结论均为 missing |
+
+关于仓库内已有录屏，明确声明以免误解：
+
+- `record/simulator-subscribe-flow.mp4` 是**微信开发者工具模拟器录屏，不是真机录屏**，不得当作 AC5 达成的证据；它记录的是模拟器里「提交报名 → 弹出订阅面板」的交互过程。
+- 片中授权面板是 `demoAuth=1` 启用的**演示适配器**，面板与页面都标注了「非微信官方弹窗」；它只用于展示交互与回调契约，不能替代微信官方弹窗。
+- 因此 AC5 的验收状态是**未达成**，`docs/checks/ac-states.log` 的 AC5 各行已按「前置条件缺失 · 已如实标注」记录，未做任何替代性表述。
+
+补齐路径见 `docs/ac5-real-device-recording-guide.md`：设备与账号前置、工程侧模板 id 替换、允许与取消各录一次的步骤、文件命名（`record/real-device-accept.mp4` / `record/real-device-cancel.mp4`）、README 需补的设备型号/系统版本/复现步骤，以及录完后的复验方式。拿到真机与已配置模板的账号后按该清单补录即可，业务代码无需改动（演示适配器由 `demoAuth` 参数切换，默认关闭）。
+
